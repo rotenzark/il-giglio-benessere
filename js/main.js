@@ -86,7 +86,7 @@
     else { els.forEach(function (el) { el.style.opacity = 1; }); }
     document.querySelectorAll('.lily-line').forEach(function (l) { l.style.strokeDashoffset = 0; });
   }
-  setTimeout(showAllReveals, 1500);
+  setTimeout(function () { if (!hasGsap || reducedMotion) showAllReveals(); }, 1500);
 
   if (hasGsap && !reducedMotion) {
     gsap.utils.toArray('.reveal').forEach(function (el) {
